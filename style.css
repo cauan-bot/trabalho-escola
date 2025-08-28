@@ -1,0 +1,277 @@
+/* Variáveis CSS para fácil edição */
+:root {
+    --cor-fundo: #020202;
+    --cor-principal: #0d0d0d;
+    --cor-texto: #c0c0c0;
+    --cor-acento: #00e0ff;
+    --cor-acento-hover: #6affff;
+    --cor-box: rgba(10, 10, 10, 0.6);
+    --cor-borda-box: #00aaff;
+    --transition-speed: 0.4s;
+}
+
+/* Efeito de background animado (apenas em telas maiores para performance) */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(0, 224, 255, 0.05) 0%, transparent 60%),
+                linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><path d="M0 0h100v100H0z" fill="%2300e0ff" /><path d="M50 0v100M0 50h100" stroke="%2300aaff" stroke-width="1" /></svg>');
+    background-size: 50px 50px;
+    animation: glitch 10s infinite alternate;
+    z-index: -1;
+}
+
+@keyframes glitch {
+    0% {
+        background-position: 0 0;
+        transform: scale(1);
+    }
+    100% {
+        background-position: 100px 100px;
+        transform: scale(1.05);
+    }
+}
+
+/* Estilos globais */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto Mono', monospace;
+    background-color: var(--cor-fundo);
+    line-height: 1.8;
+    color: var(--cor-texto);
+    transition: background-color var(--transition-speed);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--cor-principal);
+    padding: 1.5rem 2rem;
+    color: var(--cor-clara);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+    font-family: 'Orbitron', sans-serif;
+    border-bottom: 2px solid var(--cor-acento);
+}
+
+.navbar h1 {
+    font-size: 1.8rem;
+    color: var(--cor-acento);
+    text-shadow: 0 0 10px var(--cor-acento), 0 0 20px var(--cor-acento);
+}
+
+.navbar nav {
+    display: flex;
+}
+
+.navbar nav a {
+    color: var(--cor-texto);
+    margin-left: 2rem;
+    text-decoration: none;
+    font-weight: 700;
+    position: relative;
+    text-transform: uppercase;
+    transition: color var(--transition-speed), text-shadow var(--transition-speed);
+}
+
+.navbar nav a:hover {
+    color: var(--cor-acento-hover);
+    text-shadow: 0 0 5px var(--cor-acento-hover), 0 0 15px var(--cor-acento-hover);
+}
+
+/* Menu responsivo (hamburger) */
+.menu-icon {
+    display: none;
+    cursor: pointer;
+    font-size: 2rem;
+    color: var(--cor-acento);
+    text-shadow: 0 0 5px var(--cor-acento);
+    transition: transform var(--transition-speed);
+}
+
+.menu-icon:hover {
+    transform: scale(1.1);
+}
+
+/* Conteúdo principal */
+.container {
+    max-width: 1100px;
+    margin: 3rem auto;
+    padding: 0 1.5rem;
+}
+
+.box {
+    background-color: var(--cor-box);
+    backdrop-filter: blur(10px);
+    padding: 2.5rem;
+    margin-bottom: 2.5rem;
+    border: 1px solid var(--cor-borda-box);
+    box-shadow: 0 0 15px rgba(0, 224, 255, 0.2);
+    border-radius: 12px;
+    position: relative;
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.box:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 25px rgba(0, 224, 255, 0.4), 0 0 40px rgba(0, 224, 255, 0.1);
+}
+
+.box::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 224, 255, 0.1) 1px, transparent 1px) 0 0 / 100% 20px,
+                linear-gradient(90deg, rgba(0, 224, 255, 0.1) 1px, transparent 1px) 0 0 / 20px 100%;
+    opacity: 0.1;
+    z-index: 1;
+}
+
+.box:hover::before {
+    animation: none;
+}
+
+.box h2 {
+    position: relative;
+    font-family: 'Orbitron', sans-serif;
+    color: var(--cor-acento);
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--cor-borda-box);
+    padding-bottom: 0.75rem;
+    font-weight: 700;
+    text-shadow: 0 0 5px var(--cor-acento);
+    transition: color var(--transition-speed), text-shadow var(--transition-speed);
+}
+
+.box:hover h2 {
+    color: var(--cor-acento-hover);
+    text-shadow: 0 0 10px var(--cor-acento-hover), 0 0 20px var(--cor-acento-hover);
+}
+
+ul {
+    padding-left: 1.5rem;
+}
+
+ul li:hover {
+    color: var(--cor-acento-hover);
+    text-shadow: 0 0 5px var(--cor-acento-hover);
+    transition: color var(--transition-speed), text-shadow var(--transition-speed);
+}
+
+p, li {
+    font-size: 1rem;
+    color: var(--cor-texto);
+    transition: color var(--transition-speed);
+}
+
+a {
+    color: var(--cor-acento);
+    text-decoration: none;
+    transition: color var(--transition-speed), text-shadow var(--transition-speed);
+}
+
+a:hover {
+    color: var(--cor-acento-hover);
+    text-shadow: 0 0 5px var(--cor-acento);
+}
+
+/* Rodapé */
+.footer {
+    text-align: center;
+    padding: 2.5rem 0;
+    background-color: var(--cor-principal);
+    color: var(--cor-texto);
+    font-size: 0.9rem;
+    margin-top: 3rem;
+    border-top: 2px solid var(--cor-acento);
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.7);
+}
+
+/* Media Queries para responsividade */
+@media (max-width: 768px) {
+    body::before {
+        background: var(--cor-fundo);
+        animation: none;
+    }
+
+    .navbar {
+        padding: 1rem;
+    }
+
+    .navbar nav {
+        display: none;
+        flex-direction: column;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.95);
+        backdrop-filter: blur(15px);
+        justify-content: center;
+        align-items: center;
+        box-shadow: none;
+    }
+
+    .navbar nav a {
+        display: block;
+        font-size: 1.5rem;
+        margin: 1.5rem 0;
+        padding: 0;
+    }
+
+    .navbar nav a:last-child {
+        border-bottom: none;
+    }
+
+    .navbar nav.open {
+        display: flex;
+    }
+
+    .menu-icon {
+        display: block;
+    }
+
+    .navbar h1 {
+        font-size: 1.4rem;
+    }
+
+    .container {
+        padding: 0 1rem;
+        margin-top: 2rem;
+    }
+
+    .box {
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 0 10px rgba(0, 224, 255, 0.2);
+    }
+
+    .box:hover {
+        transform: none;
+        box-shadow: 0 0 15px rgba(0, 224, 255, 0.4);
+    }
+
+    .box::after {
+        display: none;
+    }
+}

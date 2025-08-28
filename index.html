@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redes de Computadores</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h1>Redes de Computadores</h1>
+        <div class="menu-icon" onclick="toggleMenu()">&#9776;</div>
+        <nav id="menu-links">
+            <a href="#conceito" onclick="toggleMenu()">O que é</a>
+            <a href="#tipos" onclick="toggleMenu()">Tipos</a>
+            <a href="#componentes" onclick="toggleMenu()">Componentes</a>
+            <a href="#protocolos" onclick="toggleMenu()">Protocolos</a>
+            <a href="#seguranca" onclick="toggleMenu()">Segurança</a>
+            <a href="#links" onclick="toggleMenu()">Links úteis</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="box" id="conceito">
+            <h2>O que é uma Rede de Computadores?</h2>
+            <p>Uma <strong>rede de computadores</strong> é a interconexão de dois ou mais dispositivos que compartilham informações, recursos e serviços. Essa comunicação é possível por meio de cabos, sinais de rádio (Wi-Fi), luz (fibra óptica) ou outros meios de transmissão.</p>
+            <p>O principal objetivo de uma rede é permitir a comunicação entre dispositivos, facilitando tarefas como envio de e-mails, acesso à internet, compartilhamento de arquivos, impressoras e até mesmo recursos computacionais.</p>
+        </div>
+
+        <div class="box" id="tipos">
+            <h2>Tipos de Redes</h2>
+            <ul>
+                <li><strong>LAN (Local Area Network):</strong> Rede de curto alcance, normalmente em residências, escritórios ou escolas. Usa cabos ou Wi-Fi.</li>
+                <li><strong>WAN (Wide Area Network):</strong> Conecta redes locais a grandes distâncias. A internet é o maior exemplo de WAN.</li>
+                <li><strong>MAN (Metropolitan Area Network):</strong> Rede em escala urbana, conectando vários prédios, universidades ou empresas de uma cidade.</li>
+                <li><strong>WLAN (Wireless LAN):</strong> Versão sem fio da LAN, baseada em Wi-Fi.</li>
+                <li><strong>VPN (Virtual Private Network):</strong> Cria uma conexão segura e criptografada entre redes através da internet.</li>
+            </ul>
+        </div>
+
+        <div class="box" id="componentes">
+            <h2>Componentes de uma Rede</h2>
+            <ul>
+                <li><strong>Roteador:</strong> Dispositivo que conecta uma rede local à internet, gerenciando o tráfego entre dispositivos e redes externas.</li>
+                <li><strong>Switch:</strong> Interliga dispositivos dentro da rede local, otimizando o tráfego e evitando colisões de dados.</li>
+                <li><strong>Access Point (Ponto de Acesso):</strong> Permite que dispositivos se conectem à rede sem o uso de cabos.</li>
+                <li><strong>Modem:</strong> Converte os sinais da operadora de internet para serem compreendidos pela rede local.</li>
+                <li><strong>Servidor:</strong> Computador dedicado a fornecer serviços como armazenamento, e-mail ou páginas web para outros dispositivos.</li>
+                <li><strong>Cliente:</strong> Dispositivo (como seu computador ou celular) que consome os serviços oferecidos pelo servidor.</li>
+            </ul>
+        </div>
+
+        <div class="box" id="protocolos">
+            <h2>Principais Protocolos de Rede</h2>
+            <ul>
+                <li><strong>TCP/IP:</strong> Protocolo padrão da internet. O TCP garante entrega confiável de dados, enquanto o IP define endereços de origem e destino.</li>
+                <li><strong>HTTP/HTTPS:</strong> Usado para acessar sites. O "S" indica que os dados estão protegidos com criptografia.</li>
+                <li><strong>FTP:</strong> Protocolo para transferência de arquivos entre computadores.</li>
+                <li><strong>SMTP/POP3/IMAP:</strong> Protocolos usados no envio e recebimento de e-mails.</li>
+                <li><strong>DNS:</strong> Traduz nomes de domínios (como google.com) para endereços IP numéricos.</li>
+            </ul>
+        </div>
+
+        <div class="box" id="seguranca">
+            <h2>Segurança em Redes</h2>
+            <p>Proteger uma rede é fundamental para evitar acessos não autorizados, roubo de dados ou ataques cibernéticos. Algumas práticas de segurança incluem:</p>
+            <ul>
+                <li><strong>Firewall:</strong> Barreira de proteção entre sua rede e a internet, controlando o tráfego de dados.</li>
+                <li><strong>Criptografia:</strong> Transforma os dados em código ilegível para quem não tem permissão de acesso.</li>
+                <li><strong>Senhas fortes:</strong> Previne que usuários não autorizados acessem os sistemas.</li>
+                <li><strong>Antivírus e Antimalware:</strong> Protegem os dispositivos contra programas maliciosos.</li>
+                <li><strong>VPN:</strong> Cria um túnel criptografado para navegar com segurança em redes públicas.</li>
+            </ul>
+        </div>
+
+        <div class="box" id="links">
+            <h2>Links Úteis para Aprender Mais</h2>
+            <ul>
+                <li><a href="https://educamundo.com.br/blog/redes-de-computadores-guia-completo/" target="_blank">Educamundo – Guia completo</a></li>
+                <li><a href="https://aws.amazon.com/pt/what-is/computer-networking/" target="_blank">AWS – O que é rede de computadores</a></li>
+                <li><a href="https://www.cisco.com/c/pt_br/solutions/small-business/resource-center/networking/networking-basics.html" target="_blank">Cisco – Fundamentos de rede</a></li>
+                <li><a href="https://blog.mdftechnology.com.br/redes-de-computadores/" target="_blank">MDF Technology – Explicações técnicas</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <footer class="footer">
+       
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
